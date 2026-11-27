@@ -1,0 +1,45 @@
+{
+  "case_id": "example-case-parse",
+  "run_status": "success",
+  "note": "本文件为最小调用示例（示意输出），非正式案例结果。演示 PDF 解析溯源表的字段结构；文本、页码、区块均为示意。",
+  "document": {
+    "file": "paper.pdf",
+    "pages": 3,
+    "layout": "two-column",
+    "born_digital": true,
+    "ocr_pages": []
+  },
+  "metadata": {
+    "title": "An Illustrative Parsing Example",
+    "authors": ["A. Author", "B. Coauthor"],
+    "affiliations": ["Example University"],
+    "abstract": "This abstract demonstrates verbatim extraction.",
+    "keywords": ["parsing", "example"],
+    "headers_footers": {"running_title": "Illustrative Parsing", "page_numbers": "1-3"}
+  },
+  "blocks": [
+    {"id":"b-01","page":1,"region":"full-width","method":"text","text":"Title line","type":"title"},
+    {"id":"b-02","page":1,"region":"left-column","method":"text","text":"Introduction begins here.","type":"body"},
+    {"id":"b-03","page":1,"region":"right-column","method":"text","text":"Right column continues the argument.","type":"body"}
+  ],
+  "sections": [
+    {"id":"sec-01","level":2,"number":"1","title":"Introduction","page":1,"blocks":["b-02","b-03"]}
+  ],
+  "tables": [
+    {"id":"t-01","page":2,"caption":"Table 1. Example results","cells":[[{"row":1,"col":1,"text":"Method"},{"row":1,"col":2,"text":"Score"}],[{"row":2,"col":1,"text":"Ours"},{"row":2,"col":2,"text":"0.95"}]],"method":"text","note":null}
+  ],
+  "formulas": [
+    {"id":"f-01","number":"(1)","page":2,"latex":"E = mc^2","original":"E = mc²"}
+  ],
+  "figures": [
+    {"id":"fig-01","page":2,"caption":"Figure 1. Schematic overview.","region":"top-right"}
+  ],
+  "references": [
+    {"id":"ref-01","page":3,"text":"[1] A. Author, B. Coauthor. Example title. Journal, 2026."}
+  ],
+  "boundary": {
+    "unreadable": ["page 2 right-column line 3 无法识别"],
+    "uncertain": [],
+    "missing": []
+  }
+}

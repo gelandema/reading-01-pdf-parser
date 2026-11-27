@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PDF parse map contract",
+  "type": "object",
+  "required": ["case_id", "document", "metadata", "blocks", "sections", "tables", "formulas", "figures", "references", "boundary", "run_status"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "run_status": {"type": "string", "enum": ["success", "partial", "unable"]},
+    "document": {
+      "type": "object",
+      "required": ["file", "pages", "layout", "born_digital"],
+      "properties": {"file": {"type": "string"}, "pages": {"type": "integer"}, "layout": {"type": "string", "enum": ["single-column", "two-column", "multi-column"]}, "born_digital": {"type": "boolean"}, "ocr_pages": {"type": "array", "items": {"type": "integer"}}}
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {"title": {"type": "string"}, "authors": {"type": "array", "items": {"type": "string"}}, "affiliations": {"type": "array", "items": {"type": "string"}}, "abstract": {"type": "string"}, "keywords": {"type": "array", "items": {"type": "string"}}, "headers_footers": {"type": "object"}}
+    },
+    "blocks": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "page", "method", "text"],
+                "properties": {"id": {"type": "string"}, "page": {"type": "integer"}, "region": {"type": "string"}, "method": {"type": "string", "enum": ["text", "ocr"]}, "text": {"type": "string"}, "type": {"type": "string"}}}
+    },
+    "sections": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "title", "page"],
+                "properties": {"id": {"type": "string"}, "level": {"type": "integer"}, "number": {"type": "string"}, "title": {"type": "string"}, "page": {"type": "integer"}, "blocks": {"type": "array", "items": {"type": "string"}}}}
+    },
+    "tables": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "page", "cells"],
+                "properties": {"id": {"type": "string"}, "page": {"type": "integer"}, "caption": {"type": "string"}, "cells": {"type": "array", "items": {"type": "array", "items": {"type": "object", "required": ["row", "col", "text"], "properties": {"row": {"type": "integer"}, "col": {"type": "integer"}, "text": {"type": "string"}, "rowspan": {"type": "integer"}, "colspan": {"type": "integer"}}}}}, "method": {"type": "string", "enum": ["text", "ocr"]}, "note": {"type": "string"}}}
+    },
+    "formulas": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "page"],
+                "properties": {"id": {"type": "string"}, "number": {"type": "string"}, "page": {"type": "integer"}, "latex": {"type": "string"}, "original": {"type": "string"}}}
+    },
+    "figures": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "page"],
+                "properties": {"id": {"type": "string"}, "page": {"type": "integer"}, "caption": {"type": "string"}, "region": {"type": "string"}}}
+    },
+    "references": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "text"],
+                "properties": {"id": {"type": "string"}, "page": {"type": "integer"}, "text": {"type": "string"}}}
+    },
+    "boundary": {
+      "type": "object",
+      "properties": {"unreadable": {"type": "array", "items": {"type": "string"}}, "uncertain": {"type": "array", "items": {"type": "string"}}, "missing": {"type": "array", "items": {"type": "string"}}}
+    }
+  }
+}
